@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magasépítő Technikus Interaktív Gyakorló Vizsga</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg-color); color: var(--text-color); line-height: 1.6; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; margin-bottom: 40px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { margin: 0; font-size: 24px; }
+        p.subtitle { margin: 10px 0 0 0; opacity: 0.9; font-size: 14px; }
+        .quiz-card { background: var(--card-bg); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #e1e8ed; transition: transform 0.2s; }
+        .quiz-card:hover { transform: translateY(-2px); }
+        .question-number { font-weight: bold; color: var(--secondary-color); text-transform: uppercase; font-size: 12px; letter-spacing: 1px; margin-bottom: 5px; }
+        .question-text { font-size: 17px; font-weight: 600; margin-bottom: 15px; color: var(--primary-color); }
+        .definition-box { background-color: #f0f4f8; border-left: 4px solid var(--secondary-color); padding: 15px; margin-bottom: 20px; font-style: italic; border-radius: 0 8px 8px 0; }
+        .diagram-container { background: #f1f2f6; border: 2px dashed #bdc3c7; border-radius: 8px; padding: 20px; text-align: center; margin-bottom: 20px; font-weight: bold; color: #7f8c8d; }
+        .options-container { display: flex; flex-direction: column; gap: 10px; }
+        .option-label { display: flex; align-items: center; padding: 12px 15px; background-color: #f8f9fa; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; transition: all 0.2s; }
+        .option-label:hover { background-color: #edf2f7; border-color: #cbd5e0; }
+        .option-label input { margin-right: 15px; transform: scale(1.2); }
+        .sortable-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+        .sortable-item { display: flex; align-items: center; background: #fff; border: 1px solid #cbd5e0; padding: 10px 15px; border-radius: 6px; }
+        .sort-select { margin-right: 15px; padding: 5px; border-radius: 4px; border: 1px solid #a0aec0; font-weight: bold; }
+        .matching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+        @media (max-width: 600px) { .matching-grid { grid-template-columns: 1fr; } }
+        .match-pair { background: #f7fafc; border: 1px solid #e2e8f0; padding: 10px; border-radius: 8px; }
+        .match-term { font-weight: bold; color: var(--primary-color); margin-bottom: 5px; }
+        .match-select { width: 100%; padding: 8px; border-radius: 4px; border: 1px solid #cbd5e0; }
+        .action-btn { background-color: var(--primary-color); color: white; border: none; padding: 12px 25px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; width: 100%; margin-top: 20px; transition: background 0.2s; }
+        .action-btn:hover { background-color: #1a252f; }
+        .feedback { margin-top: 15px; padding: 12px; border-radius: 6px; display: none; font-weight: 600; }
+        .feedback.correct { display: block; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback.incorrect { display: block; background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        #result-banner { display: none; background: #fff; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 30px; border: 3px solid var(--secondary-color); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Magasépítő Technikus Interaktív Gyakorló Vizsga</h1>
+        <p class="subtitle">Szakmaspecifikus interaktív feladatsor gyűjtemény</p>
+    </header>
+
+    <form id="quiz-form">
+        <div class="quiz-card" data-type="single" data-correct="3">
+            <div class="question-number">1. Feladat</div>
+            <div class="question-text">Válassza ki a szöveg alapján a HELYES megállapítást!</div>
+            <div class="definition-box">
+                „Az épület homlokzati síkjából konzolosan kiálló, födémjellegű, vízszintes teherhordó felületszerkezet.”
+            </div>
+            <div class="options-container">
+                <label class="option-label"><input type="radio" name="q1" value="1"> A szöveg a könyöklőről szól.</label>
+                <label class="option-label"><input type="radio" name="q1" value="2"> A meghatározás a párkány definíciója.</label>
+                <label class="option-label"><input type="radio" name="q1" value="3"> A szöveg az erkélyről és a függőfolyosóról szól.</label>
+                <label class="option-label"><input type="radio" name="q1" value="4"> A meghatározás a loggia definíciója.</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-type="single" data-correct="4">
+            <div class="question-number">2. Feladat</div>
+            <div class="question-text">Fejezze be a mondatot úgy, hogy a megállapítás HELYES legyen!<br>„Válaszfal építése esetén ...”</div>
+            <div class="options-container">
+                <label class="option-label"><input type="radio" name="q2" value="1"> a válaszfalakat a főfalakhoz nem, de a födémhez merevíteni kell.</label>
+                <label class="option-label"><input type="radio" name="q2" value="2"> a födémeket mindig alá kell támasztani.</label>
+                <label class="option-label"><input type="radio" name="q2" value="3"> csak száraz technológiát alkalmazhatunk.</label>
+                <label class="option-label"><input type="radio" name="q2" value="4"> használhatunk nedves (habarcsos) technológiát is.</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-type="single" data-correct="4">
+            <div class="question-number">3. Feladat</div>
+            <div class="question-text">Válassza ki, hogy melyik állítás HAMIS a fagyhatár megállapításával kapcsolatban!</div>
+            <div class="options-container">
+                <label class="option-label"><input type="radio" name="q3" value="1"> szemcsés talajokban 80 cm</label>
+                <label class="option-label"><input type="radio" name="q3" value="2"> kötött talajban 100 cm</label>
+                <label class="option-label"><input type="radio" name="q3" value="3"> szilárd kőzetekben 50 cm</label>
+                <label class="option-label"><input type="radio" name="q3" value="4"> Balti-tenger felett 500 méternél magasabban 40 cm</label>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <div class="quiz-card" data-type="sort" data-correct="1,2,3,4,5,6">
+            <div class="question-number">4. Feladat</div>
+            <div class="question-text">Adja meg egy erkélylemez rétegrend kialakításának helyes technológiai sorrendjét a burkolat irányából lefelé haladva (fentről lefelé)!</div>
+            <div class="diagram-container">[Erkélylemez szerkezeti metszeti ábrája fentről lefelé]</div>
+            <div class="sortable-list">
+                <div class="sortable-item"><select class="sort-select" data-id="1"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>fagyálló kerámia burkolat</span></div>
+                <div class="sortable-item"><select class="sort-select" data-id="2"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>kiegyenlítő-ragasztó réteg</span></div>
+                <div class="sortable-item"><select class="sort-select" data-id="3"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>vízszigetelés</span></div>
+                <div class="sortable-item"><select class="sort-select" data-id="4"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>szűrőbeton / lejtést adó réteg</span></div>
+                <div class="sortable-item"><select class="sort-select" data-id="5"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>vasbeton lemez</span></div>
+                <div class="sortable-item"><select class="sort-select" data-id="6"><option value="">-</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select><span>glettelés + festés</span></div>
+            </div>
+            <div class="feedback"></div>
+        </div>
+
+        <button type="button" class="action-btn" onclick="evaluateQuiz()">Vizsga ellenőrzése</button>
+    </form>
+
+    <div id="result-banner">
+        <h2>A vizsga véget ért!</h2>
+        <p id="score-text" style="font-size: 20px; font-weight: bold;"></p>
+    </div>
+</div>
+
+<script>
+    function evaluateQuiz() {
+        const cards = document.querySelectorAll('.quiz-card');
+        let totalQuestions = cards.length;
+        let correctCount = 0;
+        cards.forEach(card => {
+            const type = card.getAttribute('data-type');
+            const feedback = card.querySelector('.feedback');
+            let isCorrect = false;
+            if (type === 'single') {
+                const correctAnswer = card.getAttribute('data-correct');
+                const selected = card.querySelector('input[type="radio"]:checked');
+                if (selected && selected.value === correctAnswer) isCorrect = true;
+            } 
+            else if (type === 'sort') {
+                const correctOrder = card.getAttribute('data-correct').split(',');
+                const selects = card.querySelectorAll('.sort-select');
+                let userOrder = [];
+                let filledAll = true;
+                selects.forEach(select => {
+                    if(!select.value) filledAll = false;
+                    userOrder[parseInt(select.getAttribute('data-id')) - 1] = select.value;
+                });
+                if (filledAll && userOrder.join(',') === correctOrder.join(',')) isCorrect = true;
+            }
+            if (isCorrect) {
+                correctCount++;
+                feedback.className = "feedback correct";
+                feedback.innerText = "Helyes válasz!";
+            } else {
+                feedback.className = "feedback incorrect";
+                feedback.innerText = "Helytelen válasz!";
+            }
+        });
+        const banner = document.getElementById('result-banner');
+        document.getElementById('score-text').innerText = `${totalQuestions} feladatból ${correctCount} helyes. (${Math.round((correctCount / totalQuestions) * 100)}%)`;
+        banner.style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
